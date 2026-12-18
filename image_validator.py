@@ -2,8 +2,10 @@ import os
 import pandas as pd
 from PIL import Image
 
-IMAGE_FOLDER = "product_images"
-OUTPUT_FILE = "validation_report.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_FOLDER = os.path.join(BASE_DIR, "product_images")
+OUTPUT_FILE = os.path.join(BASE_DIR, "validation_report.csv")
+
 
 def validate_images(csv_file):
     data = pd.read_csv(csv_file)
@@ -24,6 +26,7 @@ def validate_images(csv_file):
             try:
                 with Image.open(image_path) as img:
                     width, height = img.size
+
                     if width < 100 or height < 100:
                         status = "Invalid"
                         details = "Image resolution too low"
@@ -32,6 +35,7 @@ def validate_images(csv_file):
                         details = "Unsupported image format"
                     else:
                         details = f"{img.format}, {width}x{height}"
+
             except Exception:
                 status = "Invalid"
                 details = "Unable to open image"
@@ -46,6 +50,8 @@ def validate_images(csv_file):
     pd.DataFrame(results).to_csv(OUTPUT_FILE, index=False)
     print(f"Validation completed. Report saved to {OUTPUT_FILE}")
 
+
 if __name__ == "__main__":
-    validate_images("products.csv")
-  
+    csv_path = os.path.join(BASE_DIR, "products.csv")
+    validate_images(csv_path)
+    
