@@ -1,6 +1,7 @@
+
 product_id,product_name,part_number,image_name
-P001,Resistor,RES-1001,resistor.png
-P002,Capacitor,CAP-2001,capacitor.jpg
-P003,Microcontroller,MCU-3001,microcontroller.png
-P004,Diode,DIO-4001,diode.webp
-P005,Transistor,TRN-5001,transistor.jpg
+P001,Resistor,RES-1001,Resistor.jpg
+P002,Capacitor,CAP-2001,Capacitor.jpg
+P003,Microcontroller,MCU-3001,Micro Controller.jpg
+P004,Diode,DIO-4001,Diode.jpg
+P005,Transistor,TRN-5001,Transistor.jpg
