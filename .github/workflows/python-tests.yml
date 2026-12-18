@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  validate:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,4 +24,15 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest test_validator.py -v
-        
+
+      - name: Validate product images
+        run: python image_validator.py
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-image-validation-report
+          path: validation_report.csv
+          if-no-files-found: ignore
+          
