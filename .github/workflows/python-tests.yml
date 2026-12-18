@@ -14,6 +14,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check repository files
+        run: |
+          pwd
+          ls -la
+          find . -name "products.csv"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
